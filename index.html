@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
+    <title>GREEN ECONOMY — การขับเคลื่อนเศรษฐกิจสีเขียว (E-Book)</title>
+    <style>
+        :root {
+            --bg-top: #183d30;
+            --bg-mid: #102a21;
+            --bg-bot: #091813;
+            --bar-bg: rgba(11, 31, 24, 0.94);
+            --accent: #1b4d3e;
+            --accent-bright: #34a073;
+            --mint: #b7e4c7;
+            --border: rgba(183, 228, 199, 0.22);
+            --text: #f1f8f4;
+            --text-muted: #9bc4ae;
+        }
+
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', 'TH Sarabun New', 'Sarabun', 'Noto Sans Thai', Tahoma, sans-serif;
+            background: radial-gradient(circle at 50% 0%, var(--bg-top) 0%, var(--bg-mid) 58%, var(--bg-bot) 100%);
+            color: var(--text);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* === TOP BAR === */
+        .topbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 54px;
+            background: var(--bar-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            gap: 10px;
+            z-index: 300;
+        }
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1 1 auto;
+            overflow: hidden;
+        }
+        .brand-badge {
+            background: #1b4d3e;
+            border: 1px solid rgba(183, 228, 199, 0.45);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 12.5px;
+            padding: 5px 10px;
+            border-radius: 7px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            letter-spacing: 0.4px;
+        }
+        .doc-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+        .doc-title small {
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-left: 6px;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        .btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            height: 34px;
+            padding: 0 10px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .btn:hover:not(:disabled) {
+            background: rgba(183, 228, 199, 0.2);
+            border-color: var(--mint);
+        }
+        .btn:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+        .btn.active {
+            background: #1b4d3e;
+            border-color: var(--mint);
+            font-weight: 600;
+        }
+        .btn.primary {
+            background: linear-gradient(135deg, #1b4d3e, #246b55);
+            border-color: var(--mint);
+            font-weight: 600;
+        }
+
+        .page-jump {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(0, 0, 0, 0.32);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 0 10px;
+            height: 32px;
+            font-size: 12.5px;
+            color: var(--mint);
+        }
+        .page-jump input {
+            width: 38px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(183, 228, 199, 0.3);
+            border-radius: 5px;
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-align: center;
+            padding: 2px 3px;
+            outline: none;
+        }
+        .page-jump input:focus {
+            border-color: var(--mint);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        /* === SIDEBAR TOC === */
+        .toc-drawer {
+            position: fixed;
+            top: 54px;
+            left: 0;
+            bottom: 62px;
+            width: 310px;
+            max-width: 86vw;
+            background: rgba(10, 28, 22, 0.97);
+            backdrop-filter: blur(14px);
+            border-right: 1px solid var(--border);
+            transform: translateX(-100%);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 280;
+            display: flex;
+            flex-direction: column;
+            padding: 14px;
+            overflow-y: auto;
+        }
+        .toc-drawer.open {
+            transform: translateX(0);
+        }
+        .toc-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--mint);
+        }
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #e4f3eb;
+            border: 1px solid transparent;
+            margin-bottom: 4px;
+            transition: all 0.14s ease;
+        }
+        .toc-item.sub {
+            padding-left: 22px;
+            font-size: 12.2px;
+            color: #bddac9;
+        }
+        .toc-item:hover {
+            background: rgba(183, 228, 199, 0.15);
+            border-color: rgba(183, 228, 199, 0.3);
+        }
+        .toc-item.active {
+            background: rgba(27, 77, 62, 0.72);
+            border-color: var(--mint);
+            color: #ffffff;
+            font-weight: 700;
+        }
+        .toc-pg {
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--mint);
+            padding: 2px 7px;
+            border-radius: 10px;
+            margin-left: 8px;
+            flex-shrink: 0;
+        }
+
+        /* === MAIN READING STAGE === */
+        .stage {
+            position: fixed;
+            top: 54px;
+            left: 0;
+            right: 0;
+            bottom: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            perspective: 2200px;
+            padding: 16px 68px;
+        }
+        .stage.zoomed {
+            align-items: flex-start;
+            justify-content: flex-start;
+            cursor: grab;
+        }
+        .stage.zoomed:active {
+            cursor: grabbing;
+        }
+
+        /* Landscape indicator pill */
+        .view-pill {
+            position: fixed;
+            top: 64px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(11, 31, 24, 0.86);
+            border: 1px solid rgba(183, 228, 199, 0.4);
+            color: var(--mint);
+            padding: 4px 13px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 600;
+            z-index: 220;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+        }
+        .view-pill.show { opacity: 1; }
+
+        /* Book Container */
+        .book-spread {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: auto;
+            transform-style: preserve-3d;
+        }
+        .book-spread.flip-next {
+            animation: flipNext 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .book-spread.flip-prev {
+            animation: flipPrev 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes flipNext {
+            0%   { opacity: 0.9; transform: rotateY(0deg); }
+            45%  { opacity: 0.72; transform: rotateY(-10deg) translateX(-14px); }
+            100% { opacity: 1; transform: rotateY(0deg); }
+        }
+        @keyframes flipPrev {
+            0%   { opacity: 0.9; transform: rotateY(0deg); }
+            45%  { opacity: 0.72; transform: rotateY(10deg) translateX(14px); }
+            100% { opacity: 1; transform: rotateY(0deg); }
+        }
+
+        .page-slot {
+            position: relative;
+            background: #ffffff;
+            box-shadow: 0 22px 58px rgba(0, 0, 0, 0.58);
+            border-radius: 2px;
+            overflow: hidden;
+            line-height: 0;
+        }
+        .page-slot canvas {
+            display: block;
+            background: #ffffff;
+        }
+        /* Realistic Center Book Spine Shadow for 2-page spread */
+        .page-slot.left-half {
+            border-radius: 3px 0 0 3px;
+        }
+        .page-slot.left-half::after {
+            content: "";
+            position: absolute;
+            top: 0; right: 0; bottom: 0;
+            width: 24px;
+            background: linear-gradient(to left, rgba(0,0,0,0.18), rgba(0,0,0,0.04) 55%, transparent);
+            pointer-events: none;
+        }
+        .page-slot.right-half {
+            border-radius: 0 3px 3px 0;
+        }
+        .page-slot.right-half::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            width: 24px;
+            background: linear-gradient(to right, rgba(0,0,0,0.16), rgba(0,0,0,0.03) 55%, transparent);
+            pointer-events: none;
+        }
+
+        /* Clickable Page Edges for Quick Flip */
+        .edge-hit {
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 14%;
+            min-width: 36px;
+            max-width: 85px;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .edge-hit.left { left: 0; }
+        .edge-hit.right { right: 0; }
+
+        /* Side Nav Arrows */
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 76px;
+            border-radius: 12px;
+            background: rgba(11, 31, 24, 0.78);
+            border: 1px solid rgba(183, 228, 199, 0.35);
+            color: var(--mint);
+            font-size: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 250;
+            transition: all 0.16s ease;
+            backdrop-filter: blur(8px);
+        }
+        .nav-arrow:hover:not(:disabled) {
+            background: #1b4d3e;
+            color: #ffffff;
+            transform: translateY(-50%) scale(1.06);
+        }
+        .nav-arrow:disabled {
+            opacity: 0.22;
+            cursor: default;
+        }
+        .nav-arrow.prev { left: 12px; }
+        .nav-arrow.next { right: 12px; }
+
+        /* === BOTTOM PAGE STRIP === */
+        .bottombar {
+            position: fixed;
+            left: 0; right: 0; bottom: 0;
+            height: 62px;
+            background: var(--bar-bg);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0 14px;
+            overflow-x: auto;
+            z-index: 260;
+        }
+        .pg-chip {
+            flex-shrink: 0;
+            min-width: 38px;
+            height: 40px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(183, 228, 199, 0.2);
+            color: #cde3d7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0 6px;
+            transition: all 0.14s ease;
+        }
+        .pg-chip:hover {
+            background: rgba(183, 228, 199, 0.2);
+            border-color: var(--mint);
+        }
+        .pg-chip.active {
+            background: #1b4d3e;
+            border-color: var(--mint);
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(183, 228, 199, 0.35);
+        }
+        .pg-chip .n {
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+        .pg-chip .t {
+            font-size: 9px;
+            opacity: 0.8;
+            line-height: 1.1;
+        }
+        .pg-chip.landscape {
+            border-style: dashed;
+            min-width: 44px;
+        }
+
+        /* === LOADING OVERLAY === */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, #183d30 0%, #091813 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            gap: 14px;
+            transition: opacity 0.3s ease;
+        }
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .spinner {
+            width: 44px;
+            height: 44px;
+            border: 4px solid rgba(183, 228, 199, 0.2);
+            border-top-color: var(--mint);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .error-box {
+            display: none;
+            max-width: 460px;
+            background: rgba(140, 35, 35, 0.25);
+            border: 1px solid rgba(252, 165, 165, 0.5);
+            color: #fee2e2;
+            padding: 16px 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1180px) {
+            .doc-title { display: none; }
+        }
+        @media (max-width: 860px) {
+            .brand-badge { display: none; }
+            .btn .lbl { display: none; }
+            .btn { padding: 0 8px; }
+            .stage { padding: 10px 44px; }
+            .nav-arrow { width: 34px; height: 58px; font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner" id="loadingSpinner"></div>
+        <div id="loadingText" style="font-size: 14.5px; color: #b7e4c7; font-weight: 600;">กำลังเปิดเอกสาร E-Book GREEN ECONOMY...</div>
+        <div class="error-box" id="errorBox"></div>
+    </div>
+
+    <!-- TOP TOOLBAR -->
+    <header class="topbar">
+        <div class="brand-left">
+            <button class="btn" onclick="toggleToc()" title="สารบัญ">📑 <span class="lbl">สารบัญ</span></button>
+            <div class="brand-badge">GREEN ECONOMY</div>
+            <div class="doc-title">
+                การขับเคลื่อนเศรษฐกิจสีเขียว เงินทุนหมุนเวียนเพื่อแก้ไขปัญหาหนี้สินข้าราชการครู
+                <small>พ.ศ. 2570–2572</small>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="page-jump" title="พิมพ์เลขหน้าแล้วกด Enter">
+                หน้า
+                <input type="number" id="pageInput" min="1" value="1" onchange="jumpToInputPage()">
+                <span>/ <b id="totalPagesLabel">-</b></span>
+            </div>
+
+            <button class="btn active" id="btnSpread" onclick="setMode('spread')" title="เปิดคู่ 2 หน้า (หน้าแนวนอนขยายเดี่ยวอัตโนมัติ)">📖 <span class="lbl">เปิดคู่</span></button>
+            <button class="btn" id="btnSingle" onclick="setMode('single')" title="แสดงทีละหน้า">📄 <span class="lbl">ทีละหน้า</span></button>
+
+            <button class="btn" onclick="changeZoom(-0.2)" title="ย่อ">➖</button>
+            <button class="btn" id="zoomBtn" onclick="resetZoom()" title="พอดีหน้าจอ">พอดีจอ</button>
+            <button class="btn" onclick="changeZoom(0.2)" title="ขยาย">➕</button>
+
+            <button class="btn" id="btnSound" onclick="toggleSound()" title="เปิด/ปิดเสียงพลิกหน้า">🔊</button>
+            <button class="btn" onclick="toggleFullscreen()" title="เต็มหน้าจอ">⛶</button>
+            <button class="btn" onclick="printPdf()" title="พิมพ์เอกสารต้นฉบับ">🖨️ <span class="lbl">พิมพ์</span></button>
+            <a class="btn primary" href="GREEN_ECONOMY.pdf" download="GREEN ECONOMY.pdf" title="ดาวน์โหลดไฟล์ PDF ต้นฉบับ">⬇️ <span class="lbl">ดาวน์โหลด PDF</span></a>
+        </div>
+    </header>
+
+    <!-- SIDEBAR TOC (Does not modify Page 2 of the original PDF) -->
+    <aside class="toc-drawer" id="tocDrawer">
+        <div class="toc-head">
+            <span>📑 สารบัญ E-Book</span>
+            <button class="btn" style="height:26px; padding:0 8px; font-size:11px;" onclick="toggleToc()">✕</button>
+        </div>
+        <div id="tocList"></div>
+    </aside>
+
+    <!-- ORIENTATION INDICATOR -->
+    <div class="view-pill" id="viewPill"></div>
+
+    <!-- MAIN STAGE -->
+    <main class="stage" id="stage">
+        <button class="nav-arrow prev" id="btnPrev" onclick="prevSpread()" title="หน้าก่อนหน้า (←)">‹</button>
+        <div class="book-spread" id="bookSpread"></div>
+        <button class="nav-arrow next" id="btnNext" onclick="nextSpread()" title="หน้าถัดไป (→)">›</button>
+    </main>
+
+    <!-- BOTTOM PAGE STRIP -->
+    <footer class="bottombar" id="bottomBar"></footer>
+
+    <script src="libs/pdf.min.js"></script>
+    <script src="libs/pdf.worker.min.js"></script>
+    <script src="libs/pdf-data.js"></script>
+    <script>
+        const PDF_URL = 'GREEN_ECONOMY.pdf';
+        if (window.location.protocol !== 'file:') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'libs/pdf.worker.min.js';
+        }
+
+        function base64ToUint8Array(b64) {
+            const bin = atob(b64);
+            const len = bin.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = bin.charCodeAt(i);
+            }
+            return bytes;
+        }
+
+        // Quick-jump TOC matching exact pages of the original 41-page GREEN ECONOMY.pdf
+        const TOC_ITEMS = [
+            { title: 'หน้าปก (GREEN ECONOMY)', page: 1, sub: false },
+            { title: 'สารบัญ', page: 2, sub: false },
+            { title: 'บทสรุปสำหรับผู้บริหาร', page: 3, sub: false },
+            { title: 'บทที่ 1 บทนำและความเป็นมา', page: 6, sub: false },
+            { title: 'ตารางที่ 1.2 กรอบแนวคิดเชิงระบบ', page: 9, sub: true },
+            { title: 'บทที่ 2 กรอบแนวคิดเศรษฐกิจสีเขียว', page: 11, sub: false },
+            { title: 'ตารางที่ 2.1 กรอบความยั่งยืน (ESG)', page: 12, sub: true },
+            { title: '2.5 รายการเอกสารและแหล่งอ้างอิง', page: 16, sub: true },
+            { title: 'บทที่ 3 การวิเคราะห์ SWOT & ความพร้อม', page: 17, sub: false },
+            { title: 'ตารางที่ 3.1 Green SWOT Matrix (แนวนอน)', page: 20, sub: true },
+            { title: 'ตารางที่ 3.2 ความพร้อม & TOWS (แนวนอน)', page: 22, sub: true },
+            { title: 'บทที่ 4 ทบทวนแผนปฏิบัติการระยะ 3 ปี', page: 24, sub: false },
+            { title: 'ตารางที่ 4.1 วิสัยทัศน์ พันธกิจ ยุทธศาสตร์', page: 25, sub: true },
+            { title: 'ตารางที่ 4.2 ค่าเป้าหมาย 5 ระดับ (แนวนอน)', page: 28, sub: true },
+            { title: 'ตารางที่ 4.3 ประมาณการการเงิน 3 ปี (แนวนอน)', page: 31, sub: true },
+            { title: 'บทที่ 5 แผนงานและงบประมาณ ปีบัญชี 2570', page: 33, sub: false },
+            { title: 'ตารางที่ 5.1 งบประมาณ 279.44 ลบ. (แนวนอน)', page: 34, sub: true },
+            { title: 'ตารางที่ 5.2 แผนรายไตรมาส & กำกับติดตาม', page: 38, sub: true },
+            { title: 'ภาคผนวก: แนวทางการออกแบบ E-Book', page: 40, sub: false }
+        ];
+
+        let pdfDoc = null;
+        let totalPages = 0;
+        let pageInfos = []; // [{ num, width, height, isLandscape }]
+        let spreads = [];   // Smart Adaptive Spreads (Mode A)
+        let viewMode = window.innerWidth < 820 ? 'single' : 'spread';
+        let currentIndex = 0; // spread index (in spread mode) or 0-based page index (in single mode)
+        let currentPageNum = 1;
+        let zoomFactor = 1.0; // 1.0 = Fit to screen
+        let soundEnabled = true;
+        let renderToken = 0;
+
+        // Soft paper-turn sound via Web Audio API (no external mp3 required)
+        function playFlipSound() {
+            if (!soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!window._audioCtx) window._audioCtx = new AudioCtx();
+                const ctx = window._audioCtx;
+                if (ctx.state === 'suspended') ctx.resume();
+                const dur = 0.09;
+                const bufferSize = Math.floor(ctx.sampleRate * dur);
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    const env = Math.sin((i / bufferSize) * Math.PI);
+                    data[i] = (Math.random() * 2 - 1) * env * 0.12;
+                }
+                const src = ctx.createBufferSource();
+                src.buffer = buffer;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1400;
+                filter.Q.value = 1.2;
+                src.connect(filter);
+                filter.connect(ctx.destination);
+                src.start();
+            } catch (e) {}
+        }
+
+        // Build Mode A Spreads:
+        // - Page 1 (Front Cover) sits solo like a real book cover
+        // - Portrait pages pair up 2-by-2 (e.g., [2,3], [4,5], ...)
+        // - Landscape pages ALWAYS expand solo full-screen so wide tables stay crisp and readable!
+        function buildAdaptiveSpreads() {
+            spreads = [];
+            let i = 0;
+            while (i < totalPages) {
+                const info = pageInfos[i];
+                // Page 1 cover solo OR Landscape page solo
+                if (i === 0 || info.isLandscape) {
+                    spreads.push([info.num]);
+                    i += 1;
+                    continue;
+                }
+                // Check if next page exists and is ALSO portrait
+                if (i + 1 < totalPages && !pageInfos[i + 1].isLandscape) {
+                    spreads.push([info.num, pageInfos[i + 1].num]);
+                    i += 2;
+                } else {
+                    spreads.push([info.num]);
+                    i += 1;
+                }
+            }
+        }
+
+        function buildNavigationUI() {
+            document.getElementById('totalPagesLabel').textContent = totalPages;
+            const pageInput = document.getElementById('pageInput');
+            pageInput.max = totalPages;
+
+            // TOC Drawer
+            const tocEl = document.getElementById('tocList');
+            tocEl.innerHTML = '';
+            TOC_ITEMS.forEach(item => {
+                if (item.page > totalPages) return;
+                const div = document.createElement('div');
+                div.className = 'toc-item' + (item.sub ? ' sub' : '');
+                div.setAttribute('data-page', item.page);
+                div.innerHTML = `<span>${item.title}</span><span class="toc-pg">หน้า ${item.page}</span>`;
+                div.onclick = () => {
+                    goToPage(item.page);
+                    document.getElementById('tocDrawer').classList.remove('open');
+                };
+                tocEl.appendChild(div);
+            });
+
+            // Bottom Page Chips
+            const bar = document.getElementById('bottomBar');
+            bar.innerHTML = '';
+            pageInfos.forEach(info => {
+                const chip = document.createElement('div');
+                chip.className = 'pg-chip' + (info.isLandscape ? ' landscape' : '');
+                chip.setAttribute('data-page', info.num);
+                chip.title = info.isLandscape ? `หน้า ${info.num} (แนวนอน)` : `หน้า ${info.num}`;
+                chip.innerHTML = `<span class="n">${info.num}</span><span class="t">${info.num === 1 ? 'ปก' : (info.isLandscape ? 'แนวนอน' : 'แนวตั้ง')}</span>`;
+                chip.onclick = () => goToPage(info.num);
+                bar.appendChild(chip);
+            });
+        }
+
+        function getActivePages() {
+            if (viewMode === 'spread') {
+                return spreads[currentIndex] || [1];
+            }
+            return [currentPageNum];
+        }
+
+        async function renderView(flipDir = null) {
+            if (!pdfDoc) return;
+            const myToken = ++renderToken;
+            const activePages = getActivePages();
+            currentPageNum = activePages[0];
+
+            // Update controls & buttons
+            document.getElementById('btnSpread').classList.toggle('active', viewMode === 'spread');
+            document.getElementById('btnSingle').classList.toggle('active', viewMode === 'single');
+            document.getElementById('pageInput').value = currentPageNum;
+            document.getElementById('zoomBtn').textContent = Math.abs(zoomFactor - 1.0) < 0.01 ? 'พอดีจอ' : `${Math.round(zoomFactor * 100)}%`;
+
+            const maxIdx = viewMode === 'spread' ? spreads.length - 1 : totalPages - 1;
+            const curIdx = viewMode === 'spread' ? currentIndex : currentPageNum - 1;
+            document.getElementById('btnPrev').disabled = (curIdx <= 0);
+            document.getElementById('btnNext').disabled = (curIdx >= maxIdx);
+
+            // Show subtle pill when a landscape page auto-expands in Spread Mode
+            const pill = document.getElementById('viewPill');
+            const firstInfo = pageInfos[activePages[0] - 1];
+            if (viewMode === 'spread' && firstInfo && firstInfo.isLandscape) {
+                pill.textContent = `▭ หน้า ${firstInfo.num} (ตารางแนวนอน — ขยายเต็มหน้าอัตโนมัติ)`;
+                pill.classList.add('show');
+            } else {
+                pill.classList.remove('show');
+            }
+
+            // Compute ideal display scale to fit the available stage cleanly
+            const stage = document.getElementById('stage');
+            const isMobile = window.innerWidth < 860;
+            const padX = isMobile ? 92 : 148;
+            const padY = 34;
+            const availW = Math.max(240, stage.clientWidth - padX);
+            const availH = Math.max(240, stage.clientHeight - padY);
+
+            const isTwo = activePages.length === 2;
+            const baseW = isTwo
+                ? (pageInfos[activePages[0] - 1].width + pageInfos[activePages[1] - 1].width)
+                : pageInfos[activePages[0] - 1].width;
+            const baseH = isTwo
+                ? Math.max(pageInfos[activePages[0] - 1].height, pageInfos[activePages[1] - 1].height)
+                : pageInfos[activePages[0] - 1].height;
+
+            const fitScale = Math.min(availW / baseW, availH / baseH);
+            const displayScale = fitScale * zoomFactor;
+            // Render sharp Retina canvas (min 1.75x pixel density for crisp Thai Sarabun)
+            const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1.75), 3);
+
+            stage.classList.toggle('zoomed', zoomFactor > 1.05);
+
+            // Prepare canvases off-DOM first to avoid flicker
+            const frag = document.createDocumentFragment();
+            const slots = [];
+
+            for (let idx = 0; idx < activePages.length; idx++) {
+                const pNum = activePages[idx];
+                const page = await pdfDoc.getPage(pNum);
+                if (myToken !== renderToken) return;
+
+                const cssViewport = page.getViewport({ scale: displayScale });
+                const renderViewport = page.getViewport({ scale: displayScale * dpr });
+
+                const slot = document.createElement('div');
+                slot.className = 'page-slot';
+                if (isTwo) {
+                    slot.classList.add(idx === 0 ? 'left-half' : 'right-half');
+                }
+                slot.style.width = Math.round(cssViewport.width) + 'px';
+                slot.style.height = Math.round(cssViewport.height) + 'px';
+
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(renderViewport.width);
+                canvas.height = Math.round(renderViewport.height);
+                canvas.style.width = Math.round(cssViewport.width) + 'px';
+                canvas.style.height = Math.round(cssViewport.height) + 'px';
+
+                const ctx = canvas.getContext('2d', { alpha: false });
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                await page.render({ canvasContext: ctx, viewport: renderViewport }).promise;
+                if (myToken !== renderToken) return;
+
+                slot.appendChild(canvas);
+                slots.push(slot);
+                frag.appendChild(slot);
+            }
+
+            // Add subtle clickable edges for quick page flipping when not zoomed
+            if (zoomFactor <= 1.05) {
+                const hitL = document.createElement('div');
+                hitL.className = 'edge-hit left';
+                hitL.title = 'คลิกเพื่อเปิดหน้าก่อนหน้า';
+                hitL.onclick = () => prevSpread();
+
+                const hitR = document.createElement('div');
+                hitR.className = 'edge-hit right';
+                hitR.title = 'คลิกเพื่อเปิดหน้าถัดไป';
+                hitR.onclick = () => nextSpread();
+
+                frag.appendChild(hitL);
+                frag.appendChild(hitR);
+            }
+
+            const spreadEl = document.getElementById('bookSpread');
+            spreadEl.innerHTML = '';
+            spreadEl.appendChild(frag);
+
+            spreadEl.classList.remove('flip-next', 'flip-prev');
+            if (flipDir) {
+                void spreadEl.offsetWidth;
+                spreadEl.classList.add(flipDir === 'next' ? 'flip-next' : 'flip-prev');
+            }
+
+            updateActiveHighlights(activePages);
+            // Update URL hash so specific pages can be shared cleanly
+            history.replaceState(null, '', `#page=${currentPageNum}`);
+        }
+
+        function updateActiveHighlights(activePages) {
+            // Bottom chips
+            document.querySelectorAll('.pg-chip').forEach(el => {
+                const p = parseInt(el.getAttribute('data-page'), 10);
+                const isAct = activePages.includes(p);
+                el.classList.toggle('active', isAct);
+                if (isAct && p === activePages[0]) {
+                    el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            });
+
+            // TOC active chapter highlight (closest section <= currentPageNum)
+            let activeTocPage = 1;
+            for (const item of TOC_ITEMS) {
+                if (item.page <= currentPageNum) activeTocPage = item.page;
+            }
+            document.querySelectorAll('.toc-item').forEach(el => {
+                const p = parseInt(el.getAttribute('data-page'), 10);
+                el.classList.toggle('active', p === activeTocPage);
+            });
+        }
+
+        function setMode(mode) {
+            viewMode = mode;
+            if (mode === 'spread') {
+                const idx = spreads.findIndex(sp => sp.includes(currentPageNum));
+                currentIndex = idx >= 0 ? idx : 0;
+            }
+            renderView();
+        }
+
+        function nextSpread() {
+            if (viewMode === 'spread') {
+                if (currentIndex < spreads.length - 1) {
+                    currentIndex++;
+                    playFlipSound();
+                    renderView('next');
+                }
+            } else {
+                if (currentPageNum < totalPages) {
+                    currentPageNum++;
+                    playFlipSound();
+                    renderView('next');
+                }
+            }
+        }
+
+        function prevSpread() {
+            if (viewMode === 'spread') {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    playFlipSound();
+                    renderView('prev');
+                }
+            } else {
+                if (currentPageNum > 1) {
+                    currentPageNum--;
+                    playFlipSound();
+                    renderView('prev');
+                }
+            }
+        }
+
+        function goToPage(pNum) {
+            const target = Math.max(1, Math.min(totalPages, parseInt(pNum, 10) || 1));
+            const dir = target >= currentPageNum ? 'next' : 'prev';
+            currentPageNum = target;
+            if (viewMode === 'spread') {
+                const idx = spreads.findIndex(sp => sp.includes(target));
+                if (idx >= 0) currentIndex = idx;
+            }
+            playFlipSound();
+            renderView(dir);
+        }
+
+        function jumpToInputPage() {
+            const val = parseInt(document.getElementById('pageInput').value, 10);
+            if (!isNaN(val)) goToPage(val);
+        }
+
+        function changeZoom(delta) {
+            zoomFactor = Math.max(0.6, Math.min(2.6, +(zoomFactor + delta).toFixed(2)));
+            renderView();
+        }
+
+        function resetZoom() {
+            zoomFactor = 1.0;
+            renderView();
+        }
+
+        function toggleToc() {
+            document.getElementById('tocDrawer').classList.toggle('open');
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('btnSound').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+
+        function printPdf() {
+            // Print the exact original PDF directly
+            const win = window.open(PDF_URL, '_blank');
+            if (win) {
+                win.addEventListener('load', () => { try { win.print(); } catch(e) {} });
+            }
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+            if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+                e.preventDefault();
+                nextSpread();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                prevSpread();
+            } else if (e.key === 'Home') {
+                goToPage(1);
+            } else if (e.key === 'End') {
+                goToPage(totalPages);
+            } else if (e.key === '+' || e.key === '=') {
+                changeZoom(0.2);
+            } else if (e.key === '-') {
+                changeZoom(-0.2);
+            } else if (e.key === '0') {
+                resetZoom();
+            }
+        });
+
+        // Touch Swipe Support (Mobile & Tablet)
+        let touchStartX = 0;
+        const stageEl = document.getElementById('stage');
+        stageEl.addEventListener('touchstart', e => {
+            if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        stageEl.addEventListener('touchend', e => {
+            if (zoomFactor > 1.05 || e.changedTouches.length !== 1) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 55) {
+                if (dx < 0) nextSpread();
+                else prevSpread();
+            }
+        }, { passive: true });
+
+        // Drag-to-pan when zoomed
+        let isDragging = false, dragStartX = 0, dragStartY = 0, scrollStartX = 0, scrollStartY = 0;
+        stageEl.addEventListener('mousedown', e => {
+            if (zoomFactor <= 1.05) return;
+            isDragging = true;
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+            scrollStartX = stageEl.scrollLeft;
+            scrollStartY = stageEl.scrollTop;
+        });
+        window.addEventListener('mousemove', e => {
+            if (!isDragging) return;
+            stageEl.scrollLeft = scrollStartX - (e.clientX - dragStartX);
+            stageEl.scrollTop = scrollStartY - (e.clientY - dragStartY);
+        });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+
+        // Responsive Resize
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => renderView(), 160);
+        });
+
+        // Boot: Load Original PDF (works both on Website http/https AND local file:// double-click!)
+        async function init() {
+            try {
+                let loadingTask;
+                if (window.location.protocol === 'file:' && window.EMBEDDED_PDF_BASE64) {
+                    // Direct offline double-click mode (bypasses browser file:// CORS restrictions)
+                    loadingTask = pdfjsLib.getDocument({
+                        data: base64ToUint8Array(window.EMBEDDED_PDF_BASE64),
+                        disableWorker: true
+                    });
+                } else {
+                    try {
+                        loadingTask = pdfjsLib.getDocument(PDF_URL);
+                        pdfDoc = await loadingTask.promise;
+                    } catch (netErr) {
+                        if (window.EMBEDDED_PDF_BASE64) {
+                            loadingTask = pdfjsLib.getDocument({
+                                data: base64ToUint8Array(window.EMBEDDED_PDF_BASE64),
+                                disableWorker: true
+                            });
+                            pdfDoc = await loadingTask.promise;
+                        } else {
+                            throw netErr;
+                        }
+                    }
+                }
+                if (!pdfDoc) {
+                    pdfDoc = await loadingTask.promise;
+                }
+                totalPages = pdfDoc.numPages;
+
+                pageInfos = [];
+                for (let n = 1; n <= totalPages; n++) {
+                    const p = await pdfDoc.getPage(n);
+                    const vp = p.getViewport({ scale: 1 });
+                    pageInfos.push({
+                        num: n,
+                        width: vp.width,
+                        height: vp.height,
+                        isLandscape: vp.width > vp.height * 1.05
+                    });
+                }
+
+                buildAdaptiveSpreads();
+                buildNavigationUI();
+
+                // Read optional initial #page=N from URL
+                const hashMatch = window.location.hash.match(/page=(\d+)/);
+                if (hashMatch) {
+                    const target = Math.max(1, Math.min(totalPages, parseInt(hashMatch[1], 10)));
+                    currentPageNum = target;
+                    const idx = spreads.findIndex(sp => sp.includes(target));
+                    currentIndex = idx >= 0 ? idx : 0;
+                }
+
+                await renderView();
+                document.getElementById('loadingOverlay').classList.add('hidden');
+            } catch (err) {
+                console.error(err);
+                document.getElementById('loadingSpinner').style.display = 'none';
+                document.getElementById('loadingText').textContent = 'ไม่สามารถโหลดไฟล์ PDF ได้';
+                const box = document.getElementById('errorBox');
+                box.style.display = 'block';
+                box.innerHTML = `กรุณาเปิดผ่าน Web Server (เช่น <b>http://localhost:8080/green-economy-ebook/</b> หรืออัปโหลดโฟลเดอร์ขึ้นเว็บไซต์)<br><small style="opacity:0.85;">รายละเอียด: ${err.message}</small>`;
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
